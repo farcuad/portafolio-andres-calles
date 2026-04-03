@@ -1,449 +1,531 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Andrés Calles | Full Stack Developer Portfolio</title>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-color: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --border-color: #334155;
-            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+      :root {
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --text-primary: #f8fafc;
+        --text-secondary: #94a3b8;
+        --accent-color: #38bdf8;
+        --accent-hover: #0ea5e9;
+        --border-color: #334155;
+        --font-main: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+      }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            font-family: var(--font-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        font-family: var(--font-main);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
 
-        /* --- Navbar --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
+      /* --- Navbar --- */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid var(--border-color);
+      }
 
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+      .nav-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
 
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--accent-color);
-            text-decoration: none;
-        }
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--accent-color);
+        text-decoration: none;
+      }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-        }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
 
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.3s;
+      }
 
-        .nav-links a:hover {
-            color: var(--accent-color);
-        }
+      .nav-links a:hover {
+        color: var(--accent-color);
+      }
 
-        /* --- Hero Section --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 2rem;
-            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-        }
+      /* --- Hero Section --- */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 2rem;
+        background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      }
 
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero .typing {
+        color: var(--accent-color);
+        font-weight: bold;
+        border-right: 3px solid var(--accent-color);
+        padding-right: 5px;
+        animation: blink 0.7s infinite;
+      }
+
+      .hero p {
+        max-width: 700px;
+        color: var(--text-secondary);
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+      }
+
+      /* --- Sections General --- */
+      section {
+        padding: 100px 2rem;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      h2.section-title {
+        font-size: 2rem;
+        margin-bottom: 3rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      h2.section-title::after {
+        content: "";
+        height: 1px;
+        flex-grow: 1;
+        background: var(--border-color);
+      }
+
+      /* --- Projects Grid --- */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 1.5rem;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .tag {
+        background: rgba(56, 189, 248, 0.1);
+        color: var(--accent-color);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: bold;
+      }
+
+      .project-card h3 {
+        margin-bottom: 0.8rem;
+      }
+
+      .project-card p {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        color: var(--text-primary);
+        font-size: 0.85rem;
+        background: var(--border-color);
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        transition: background 0.3s;
+      }
+
+      .btn-link:hover {
+        background: #475569;
+      }
+
+      .btn-primary {
+        background: var(--accent-color);
+        color: #000;
+        font-weight: bold;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+
+      /* --- Experience --- */
+      .experience-item {
+        border-left: 2px solid var(--accent-color);
+        padding-left: 2rem;
+        position: relative;
+        margin-bottom: 2rem;
+      }
+
+      .experience-item::before {
+        content: "";
+        position: absolute;
+        left: -9px;
+        top: 0;
+        width: 16px;
+        height: 16px;
+        background: var(--accent-color);
+        border-radius: 50%;
+      }
+
+      /* --- Skills --- */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .skill-group h4 {
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+      }
+
+      .skill-list {
+        list-style: none;
+      }
+
+      .skill-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+      }
+
+      /* --- Footer --- */
+      footer {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-secondary);
+        border-top: 1px solid var(--border-color);
+      }
+
+      @keyframes blink {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      @media (max-width: 768px) {
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
+          font-size: 2.5rem;
         }
-
-        .hero .typing {
-            color: var(--accent-color);
-            font-weight: bold;
-            border-right: 3px solid var(--accent-color);
-            padding-right: 5px;
-            animation: blink 0.7s infinite;
+        .nav-links {
+          display: none;
         }
-
-        .hero p {
-            max-width: 700px;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        /* --- Sections General --- */
-        section {
-            padding: 100px 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        h2.section-title {
-            font-size: 2rem;
-            margin-bottom: 3rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        h2.section-title::after {
-            content: "";
-            height: 1px;
-            flex-grow: 1;
-            background: var(--border-color);
-        }
-
-        /* --- Projects Grid --- */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            padding: 1.5rem;
-            transition: transform 0.3s, border-color 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-color);
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .tag {
-            background: rgba(56, 189, 248, 0.1);
-            color: var(--accent-color);
-            padding: 0.2rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: bold;
-        }
-
-        .project-card h3 {
-            margin-bottom: 0.8rem;
-        }
-
-        .project-card p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .btn-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: var(--text-primary);
-            font-size: 0.85rem;
-            background: var(--border-color);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            transition: background 0.3s;
-        }
-
-        .btn-link:hover {
-            background: #475569;
-        }
-
-        .btn-primary {
-            background: var(--accent-color);
-            color: #000;
-            font-weight: bold;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-        }
-
-        /* --- Experience --- */
-        .experience-item {
-            border-left: 2px solid var(--accent-color);
-            padding-left: 2rem;
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .experience-item::before {
-            content: "";
-            position: absolute;
-            left: -9px;
-            top: 0;
-            width: 16px;
-            height: 16px;
-            background: var(--accent-color);
-            border-radius: 50%;
-        }
-
-        /* --- Skills --- */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-group h4 {
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-        }
-
-        .skill-list {
-            list-style: none;
-        }
-
-        .skill-list li {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-secondary);
-        }
-
-        /* --- Footer --- */
-        footer {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: var(--text-secondary);
-            border-top: 1px solid var(--border-color);
-        }
-
-        @keyframes blink {
-            50% { border-color: transparent; }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
-        }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">Developer Andrés Calles</a>
-            <div class="nav-links">
-                <a href="#about">Sobre Mí</a>
-                <a href="#experience">Experiencia</a>
-                <a href="#projects">Proyectos</a>
-                <a href="#skills">Habilidades</a>
-                <a href="#contact">Contacto</a>
-            </div>
+      <div class="nav-container">
+        <a href="#" class="logo">Developer Andrés Calles</a>
+        <div class="nav-links">
+          <a href="#about">Sobre Mí</a>
+          <a href="#experience">Experiencia</a>
+          <a href="#projects">Proyectos</a>
+          <a href="#skills">Habilidades</a>
+          <a href="#contact">Contacto</a>
         </div>
+      </div>
     </nav>
 
     <section class="hero">
-        <h1>Hola. Soy <span id="name-type">Andrés Calles</span></h1>
-        <p>
-            Desarrollador Full Stack especializado en la arquitectura y lógica del lado del servidor (Backend). 
-            Construyo soluciones robustas y escalables optimizando el manejo de datos en ecosistemas modernos.
-        </p>
-        <div class="project-links">
-            <a href="#projects" class="btn-link btn-primary">Ver Proyectos</a>
-            <a href="https://github.com/farcuad" target="_blank" class="btn-link">
-                <i data-lucide="github"></i> GitHub
-            </a>
-        </div>
+      <h1>Hola. Soy <span id="name-type">Andrés Calles</span></h1>
+      <p>
+        Desarrollador Full Stack especializado en la arquitectura y lógica del
+        lado del servidor (Backend). Construyo soluciones robustas y escalables
+        optimizando el manejo de datos en ecosistemas modernos.
+      </p>
+      <div class="project-links">
+        <a href="#projects" class="btn-link btn-primary">Ver Proyectos</a>
+        <a href="https://github.com/farcuad" target="_blank" class="btn-link">
+          <i data-lucide="github"></i> GitHub
+        </a>
+      </div>
     </section>
 
     <section id="about">
-        <h2 class="section-title"><i data-lucide="user"></i> Perfil Profesional</h2>
-        <p style="color: var(--text-secondary); max-width: 800px;">
-            Mi enfoque principal es diseñar sistemas que garanticen la integridad y seguridad de la información utilizando 
-            <strong>Laravel, Node.js y bases de datos relacionales</strong>. Mi experiencia previa integrando interfaces en 
-            <strong>React y Vue.js</strong> me permite tener una visión integral del ciclo de vida del software, facilitando 
-            la comunicación entre el cliente y el servidor.
-        </p>
+      <h2 class="section-title">
+        <i data-lucide="user"></i> Perfil Profesional
+      </h2>
+      <p style="color: var(--text-secondary); max-width: 800px">
+        Mi enfoque principal es diseñar sistemas que garanticen la integridad y
+        seguridad de la información utilizando
+        <strong>Laravel, Node.js y bases de datos relacionales</strong>. Mi
+        experiencia previa integrando interfaces en
+        <strong>React y Vue.js</strong> me permite tener una visión integral del
+        ciclo de vida del software, facilitando la comunicación entre el cliente
+        y el servidor.
+      </p>
     </section>
 
     <section id="experience">
-        <h2 class="section-title"><i data-lucide="briefcase"></i> Experiencia</h2>
-        <div class="experience-item">
-            <h3>Frontend Developer - Sistema de Asistencias</h3>
-            <p style="color: var(--accent-color); font-size: 0.9rem; margin-bottom: 0.5rem;">Ecosistema Vue.js | Automatización QR</p>
-            <p style="color: var(--text-secondary);">
-                Desarrollo de interfaz reactiva para el control de asistencia automatizado. Implementación de escaneo de códigos QR 
-                en tiempo real para la validación de usuarios dentro de un entorno corporativo.
-            </p>
-        </div>
+      <h2 class="section-title"><i data-lucide="briefcase"></i> Experiencia</h2>
+      <div class="experience-item">
+        <h3>Frontend Developer - Sistema de Asistencias</h3>
+        <p
+          style="
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+          "
+        >
+          Ecosistema Vue.js | Automatización QR
+        </p>
+        <p style="color: var(--text-secondary)">
+          Desarrollo de interfaz reactiva para el control de asistencia
+          automatizado. Implementación de escaneo de códigos QR en tiempo real
+          para la validación de usuarios dentro de un entorno corporativo.
+        </p>
+      </div>
     </section>
 
     <section id="projects">
-        <h2 class="section-title"><i data-lucide="code-2"></i> Proyectos Destacados</h2>
-        <div class="projects-grid" id="projects-container">
-            <!-- Cargado por JavaScript -->
-        </div>
+      <h2 class="section-title">
+        <i data-lucide="code-2"></i> Proyectos Destacados
+      </h2>
+      <div class="projects-grid" id="projects-container">
+        <!-- Cargado por JavaScript -->
+      </div>
     </section>
 
     <section id="skills">
-        <h2 class="section-title"><i data-lucide="cpu"></i> Stack Tecnológico</h2>
-        <div class="skills-container">
-            <div class="skill-group">
-                <h4>Backend (Especialidad)</h4>
-                <ul class="skill-list">
-                    <li><i data-lucide="check-circle-2" size="16"></i> Laravel (PHP)</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> Node.js (Express)</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> MySQL / PostgreSQL</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> REST APIs & Auth</li>
-                </ul>
-            </div>
-            <div class="skill-group">
-                <h4>Frontend</h4>
-                <ul class="skill-list">
-                    <li><i data-lucide="check-circle-2" size="16"></i> React / Vue.js</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> JavaScript (ES6+)</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> HTML5 / CSS3</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> Bootstrap</li>
-                </ul>
-            </div>
-            <div class="skill-group">
-                <h4>Herramientas</h4>
-                <ul class="skill-list">
-                    <li><i data-lucide="check-circle-2" size="16"></i> Git / GitHub</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> DBeaver</li>
-                    <li><i data-lucide="check-circle-2" size="16"></i> Postman</li>
-                </ul>
-            </div>
+      <h2 class="section-title"><i data-lucide="cpu"></i> Stack Tecnológico</h2>
+      <div class="skills-container">
+        <div class="skill-group">
+          <h4>Backend (Especialidad)</h4>
+          <ul class="skill-list">
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> Laravel (PHP)
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> Node.js (Express)
+            </li>
+            <li><i data-lucide="check-circle-2" size="16"></i> NestJS</li>
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> MySQL / PostgreSQL
+              / MongoDB
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> REST APIs & Auth
+            </li>
+          </ul>
         </div>
+        <div class="skill-group">
+          <h4>Frontend</h4>
+          <ul class="skill-list">
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> React / Vue.js
+            </li>
+            <li><i data-lucide="check-circle-2" size="16"></i> React-Native</li>
+            <li>
+              <i data-lucide="check-circle-2" size="16"></i> JavaScript /
+              TypeScript
+            </li>
+            <li><i data-lucide="check-circle-2" size="16"></i> HTML5 / CSS3</li>
+            <li><i data-lucide="check-circle-2" size="16"></i> Bootstrap</li>
+            <li><i data-lucide="check-circle-2" size="16"></i> Tailwind CSS</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h4>Herramientas</h4>
+          <ul class="skill-list">
+            <li><i data-lucide="check-circle-2" size="16"></i> Git / GitHub</li>
+            <li><i data-lucide="check-circle-2" size="16"></i> DBeaver</li>
+            <li><i data-lucide="check-circle-2" size="16"></i> Postman</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" style="text-align: center;">
-        <h2 class="section-title" style="justify-content: center;">Contacto</h2>
-        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-            Correo: andrescalles2012@gmail.com
-        </p>
-        <p style="color: var(--text-secondary); margin-bottom: 2rem;">
-            Telefóno: +58 412-7575904
-        </p>
-       
+    <section id="contact" style="text-align: center">
+      <h2 class="section-title" style="justify-content: center">Contacto</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem">
+        Correo: andrescalles2012@gmail.com
+      </p>
+      <p style="color: var(--text-secondary); margin-bottom: 2rem">
+        Telefóno: +58 412-7575904
+      </p>
     </section>
 
-    <!-- <footer>
-        <p>&copy; <span id="year"></span> Andrés Calles. Desarrollado con HTML, CSS y JS puro.</p>
-    </footer> -->
+    <footer>
+      <p>
+        &copy; <span id="year"></span> Andrés Calles. Desarrollado con HTML, CSS
+        y JS puro.
+      </p>
+    </footer>
 
     <script>
-        // Inicializar iconos de Lucide
-        lucide.createIcons();
+      // Inicializar iconos de Lucide
+      lucide.createIcons();
 
-        // Actualizar año del footer
-        document.getElementById('year').textContent = new Date().getFullYear();
+      // Actualizar año del footer si existe
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-        // Datos de proyectos
-        const projects = [
-            {
-                title: "Sistema Multi-tenant de Gestión",
-                description: "Arquitectura avanzada de software como servicio (SaaS). Implementación de aislamiento de datos para múltiples clientes, gestión de suscripciones y panel administrativo robusto.",
-                tags: ["Laravel", "React", "PostgreSQL", "Multi-tenancy"],
-                repo: "https://github.com/farcuad/backend-multi-tenant",
-                demo: "https://gestion-productos-86199.web.app/",
-                featured: true
-            },
-            {
-                title: "Sistema de Asistencias de estudiantes mediante escaneo de QR",
-                description: "Este sistema permite registrar la asistencia de estudiantes mediante el escaneo de códigos QR.",
-                tags: ["Vue.js"],
-                repo: "https://github.com/farcuad/sistema-asistencias",
-                demo: "https://sistema-asistencia-digital.web.app/",
-                featured: false
-            }
-        ];
+      // Datos de proyectos
+      const projects = [
+        {
+          title: "Sistema de Gestión de Inventario Full Stack",
+          description:
+            "Solución profesional para la administración de productos y control de existencias. Implementa una arquitectura desacoplada con Laravel para una gestión de datos robusta y React con Bootstrap para una interfaz administrativa ágil y responsiva.",
+          tags: ["Laravel", "React", "Bootstrap", "MySQL", "REST API"],
+          repo: "https://github.com/farcuad/gesti-n-productos", // Repositorio existente
+          repoBackend: "https://github.com/farcuad/backend-multi-tenant", // Espacio para backend si se requiere separar
+          demo: "https://gestion-productos-86199.web.app/",
+          featured: true,
+        },
+        {
+          title: "Ecosistema de Gestión de Gimnasios (Web & Mobile)",
+          description:
+            "Plataforma integral que combina una aplicación web administrativa y una aplicación móvil nativa para socios. Desarrollada con un stack moderno basado en TypeScript para garantizar la escalabilidad y mantenibilidad del sistema.",
+          tags: [
+            "Node.js",
+            "Express",
+            "React",
+            "React Native",
+            "TypeScript",
+            "Tailwind",
+          ],
+          repo: "https://github.com/farcuad/frontend-gym",
+          repoBackend: "https://github.com/farcuad/gym-multi-tenant",
+          demo: "https://frontend-gym-topaz.vercel.app/",
+          featured: true,
+        },
+        {
+          title: "Control de Asistencia mediante Códigos QR",
+          description:
+            "Sistema reactivo para el registro automático de asistencias. Utiliza tecnología de escaneo QR en tiempo real para optimizar la validación de usuarios en entornos corporativos o institucionales.",
+          tags: ["Vue.js", "QR Scan", "Real-time"],
+          repo: "https://github.com/farcuad/sistema-asistencias",
+          demo: "https://sistema-asistencia-digital.web.app/",
+          featured: false,
+        },
+      ];
 
-        // Renderizar proyectos dinámicamente
-        const container = document.getElementById('projects-container');
-        
-        projects.forEach(project => {
-            const card = document.createElement('div');
-            card.className = 'project-card';
-            
-            card.innerHTML = `
+      // Renderizar proyectos dinámicamente
+      const container = document.getElementById("projects-container");
+
+      projects.forEach((project) => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+
+        // Determinar links de código
+        let codeLinks = "";
+        if (project.repo && project.repo !== "#") {
+          codeLinks += `<a href="${project.repo}" target="_blank" class="btn-link"><i data-lucide="github" size="14"></i> Frontend</a>`;
+        }
+        if (project.repoBackend && project.repoBackend !== "#") {
+          codeLinks += `<a href="${project.repoBackend}" target="_blank" class="btn-link"><i data-lucide="github" size="14"></i> Backend</a>`;
+        }
+        // Si no hay links específicos pero hay un repo genérico o marcado como #
+        if (codeLinks === "" && project.repo === "#") {
+          codeLinks = `<a href="#" class="btn-link"><i data-lucide="github" size="14"></i> Código</a>`;
+        } else if (codeLinks === "" && project.repo) {
+          codeLinks = `<a href="${project.repo}" target="_blank" class="btn-link"><i data-lucide="github" size="14"></i> Código</a>`;
+        }
+
+        card.innerHTML = `
                 <div class="project-tags">
-                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
                 </div>
                 <h3>${project.title}</h3>
                 <p>${project.description}</p>
                 <div class="project-links">
-                    ${project.demo !== '#' ? `<a href="${project.demo}" target="_blank" class="btn-link btn-primary">Demo</a>` : ''}
-                    <a href="${project.repo}" target="_blank" class="btn-link"><i data-lucide="github" size="14"></i> Código</a>
+                    ${project.demo && project.demo !== "#" ? `<a href="${project.demo}" target="_blank" class="btn-link btn-primary">Demo</a>` : ""}
+                    ${codeLinks}
                 </div>
             `;
-            container.appendChild(card);
-        });
+        container.appendChild(card);
+      });
 
-        // Reinicializar iconos para los elementos inyectados
-        lucide.createIcons();
+      // Reinicializar iconos para los elementos inyectados
+      lucide.createIcons();
 
-        // Efecto de scroll revelador (simple)
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = 1;
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
+      // Efecto de scroll revelador (simple)
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = 1;
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
 
-        document.querySelectorAll('section').forEach(section => {
-            section.style.opacity = 0;
-            section.style.transform = 'translateY(20px)';
-            section.style.transition = 'all 0.6s ease-out';
-            observer.observe(section);
-        });
+      document.querySelectorAll("section").forEach((section) => {
+        section.style.opacity = 0;
+        section.style.transform = "translateY(20px)";
+        section.style.transition = "all 0.6s ease-out";
+        observer.observe(section);
+      });
     </script>
-</body>
+  </body>
 </html>
